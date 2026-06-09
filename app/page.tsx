@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from 'motion/react'
-import { url } from './LogoC'
+import ImageC, { url } from './LogoC'
 import { Loader } from 'lucide-react'
 
 import Image from "next/image"
@@ -12,6 +12,7 @@ interface Obj {
 export default function StopWatch() {
   const [recipes, setRecipes] = useState<[] | Obj[]>([])
   const a = 2  // image
+  const [err, seterr] = useState(false)
 
   useEffect(() => {
     const getData = async () => {
@@ -35,11 +36,16 @@ export default function StopWatch() {
       } catch (error) {
         console.log('some went wrong')
         setLoading(false)
+        seterr(true)
 
       }
     }
     getData()
   }, [])
+  const relaodsite = () => [
+    window.location.reload()
+
+  ]
 
   const [loading, setLoading] = useState(false)
 
@@ -51,11 +57,10 @@ export default function StopWatch() {
         <div className={`grid grid-rows-1 gap-5`}>
           {recipes.map((itemObject) => {
             return (
-              <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }} transition={{ duration: 1 }} className={`box origin-left max-[800px]:grid-cols-1 overflowd-hidden p-2 gap-3  bg-white text-black grid grid-cols-2`} key={itemObject.title}>
-                <Image
-                  className={`w-60  h-full rounded-2xl object-cover`}
-                  alt={itemObject.title} src={itemObject.image}
-                  width={400} height={400}></Image>
+              <motion.div initial={{ x: '-100%' }} animate={{ x: 0 }}
+                transition={{ duration: 1 }}
+                className={`box origin-left max-[800px]:grid-cols-1 overflowd-hidden p-2 gap-3  bg-white text-black grid grid-cols-2`} key={itemObject.title}>
+                <ImageC itemObject={itemObject}></ImageC>
                 <div className={` flex overflow-hidden wrap-break-word flex-col justify-center  `}>
                   <h2 className={`text-2xl max-[800px]:text-xl`}>
                     {itemObject.title}
@@ -103,6 +108,14 @@ export default function StopWatch() {
           })}
         </div>
       }
+      {err &&
+
+
+        <div className={`h-screen flex justify-center items-center flex-col gap-4`}>
+          <h4 className={`text-2xl`}>oops we could not load the recipes pls click the button to reload</h4>
+          <div onClick={relaodsite} className={`text-3xl px-7 cursor-pointer py-3 bg-black text-white`}>Reload</div>
+
+        </div>}
 
 
     </section>
